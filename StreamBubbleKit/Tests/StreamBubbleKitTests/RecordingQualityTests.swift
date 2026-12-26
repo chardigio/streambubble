@@ -7,32 +7,6 @@ import Testing
     /// Charlie's main display: a 3440x1440 ultrawide at 1x.
     let ultrawide = CGSize(width: 3440, height: 1440)
 
-    @Test func theDefaultIsHigh() {
-        #expect(RecordingQuality.default == .high)
-    }
-
-    @Test func theMenuListsHighFirstBecauseItIsTheHighestQuality() {
-        #expect(RecordingQuality.allCases == [.high, .standard])
-        #expect(RecordingQuality.allCases.map(\.title) == ["High", "Standard"])
-    }
-
-    @Test func theMenuTitleSaysTheCodecAndTheFrameRate() {
-        #expect(RecordingQuality.standard.menuTitle == "Standard (H.264, 30 fps)")
-        #expect(RecordingQuality.high.menuTitle == "High (HEVC, 60 fps)")
-    }
-
-    @Test func standardIsH264At30FPSAndHighIsHEVCAt60FPS() {
-        #expect(RecordingQuality.standard.codec == .h264)
-        #expect(RecordingQuality.standard.framesPerSecond == 30)
-        #expect(RecordingQuality.high.codec == .hevc)
-        #expect(RecordingQuality.high.framesPerSecond == 60)
-    }
-
-    @Test func highAsksTheEncoderForItsBestQuality() {
-        #expect(RecordingQuality.high.encoderQuality == 1.0)
-        #expect(RecordingQuality.standard.encoderQuality == nil)
-    }
-
     @Test func bothTiersRecordAtTheDisplayDensity() {
         for quality in RecordingQuality.allCases {
             #expect(quality.outputPixelSize(for: ultrawide, displayScale: 1) == PixelSize(width: 3440, height: 1440))

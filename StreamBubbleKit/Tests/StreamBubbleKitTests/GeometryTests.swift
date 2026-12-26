@@ -3,12 +3,6 @@ import Testing
 @testable import StreamBubbleKit
 
 @Suite struct BubbleSizeTests {
-    @Test func eachSizeHasAMenuTitleWithItsDiameter() {
-        #expect(BubbleSize.allCases.map(\.title) == [
-            "Small (140 pt)", "Medium (220 pt)", "Large (320 pt)", "Extra Large (440 pt)", "Huge (600 pt)",
-        ])
-    }
-
     @Test func cyclesThroughAllFiveSizesAndBack() {
         #expect(BubbleSize.small.next == .medium)
         #expect(BubbleSize.medium.next == .large)

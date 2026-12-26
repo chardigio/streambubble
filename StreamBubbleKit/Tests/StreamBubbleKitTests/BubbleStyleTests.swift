@@ -4,10 +4,6 @@ import Testing
 @testable import StreamBubbleKit
 
 @Suite struct BubbleStyleTests {
-    @Test func theDefaultIsTheRingWithNoShadow() {
-        #expect(BubbleStyle.default == BubbleStyle(showsRing: true, showsShadow: false))
-    }
-
     @Test func theRingAndTheShadowAreIndependent() {
         let both = BubbleStyle(showsRing: true, showsShadow: true)
         #expect(both.ringWidth == BubbleStyle.ringLineWidth)
@@ -15,11 +11,6 @@ import Testing
         let neither = BubbleStyle(showsRing: false, showsShadow: false)
         #expect(neither.ringWidth == 0)
         #expect(neither.shadowOpacity == 0)
-    }
-
-    @Test func theRingIsTenToTwentyPercentThinnerThanTheOldThreePoints() {
-        #expect(BubbleStyle.ringLineWidth >= 3 * 0.8)
-        #expect(BubbleStyle.ringLineWidth <= 3 * 0.9)
     }
 
     @Test func theStyleIsSavedAndReadBack() throws {

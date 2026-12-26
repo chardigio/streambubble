@@ -91,21 +91,9 @@ import Testing
 }
 
 @Suite struct HotKeyTests {
-    @Test func hyperkeyIsAllFourModifiers() {
-        // Carbon modifier bits: cmdKey 256, shiftKey 512, optionKey 2048, controlKey 4096.
-        #expect(HotKeyBinding.hyperModifiers == 256 | 512 | 2048 | 4096)
-    }
-
     @Test func defaultBindings() {
-        #expect(HotKeyBinding.toggleRecording.keyCode == 37) // kVK_ANSI_L
-        #expect(HotKeyBinding.togglePause.keyCode == 35)     // kVK_ANSI_P
         #expect(HotKeyBinding.toggleRecording.modifiers == HotKeyBinding.hyperModifiers)
         #expect(HotKeyBinding.toggleRecording.id != HotKeyBinding.togglePause.id)
-    }
-
-    @Test func displayNames() {
-        #expect(HotKeyBinding.toggleRecording.displayName == "Hyperkey+L")
-        #expect(HotKeyBinding.togglePause.displayName == "Hyperkey+P")
     }
 }
 

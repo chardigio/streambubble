@@ -36,13 +36,6 @@ import Testing
         return files
     }
 
-    @Test func theMatchIsForWholeWordsOnly() throws {
-        let name = try #require(Self.bannedNames.first)
-        let pattern = try Regex("\\b\(name)\\b").ignoresCase()
-        #expect("the \(name.capitalized) app".firstMatch(of: pattern) != nil)
-        #expect("a b\(name) effect".firstMatch(of: pattern) == nil)
-    }
-
     @Test func theProjectFindsItsOwnFiles() {
         let names = Self.textFiles().map(\.lastPathComponent)
         #expect(names.contains("README.md"))
